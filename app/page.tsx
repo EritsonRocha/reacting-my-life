@@ -12,6 +12,8 @@ export default function page () {
           <Link href="/sobre">Sobre</Link>
           <Link href="/caracteristicas">Características</Link>
           <Link href="/tecnologias">Tecnologias</Link>
+          <Link href="/contador">Contador</Link>
+          <Link href="/input">Inputs</Link>
         </nav>
       </header>
       <h2>Interfaces Modernos</h2>

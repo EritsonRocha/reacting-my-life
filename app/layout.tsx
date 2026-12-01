@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Relogio from '@/components/Relogio/Relogio'
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         
-        <footer>DIW 2026</footer>
+        <footer>
+          DIW 2026
+          <Relogio />
+        </footer>
 
       </body>
     </html>
