@@ -37,7 +37,7 @@ export default function ProdutoPage() {
         </p>
       )}
 
-      {product && <ProdutoDetalhe {...product} />}
+      {product && <ProdutoDetalhe  produto={product} />}
     </div>
   )
 }
