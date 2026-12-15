@@ -1,37 +1,69 @@
-'use client'
 
-import useSWR from 'swr'
-import { useParams } from 'next/navigation'
+import Image from 'next/image'
 import Link from 'next/link'
-import ProdutoDetalhe from '@/components/ProdutoDetalhe/ProdutoDetalhe'
+import type { Product } from '@/models/interfaces'
+import { imagemUrl } from '@/lib/api'
 
-const fetcher = (url: string) =>
-  fetch(url).then(res => {
-    if (!res.ok) throw new Error('Erro ao obter produto')
-    return res.json()
-  })
+type ProdutoCardProps = Product & {
+  onAdicionar?: () => void
+  onRemover?: () => void
+}
 
-export default function ProdutoPage() {
-  const { id } = useParams<{ id: string }>()
-
-  const { data: produto, error, isLoading } = useSWR(
-    `https://deisishop.pw.deisi.ulusofona.pt/products/${id}`,
-    fetcher
-  )
-
-  if (isLoading) return <p>A carregar produto...</p>
-
-  if (error) return <p>Erro ao carregar produto.</p>
-
-  if (!produto) return <p>Produto não encontrado.</p>
-
+export default function ProdutoCard({
+  id,
+  title,
+  price,
+  category,
+  image,
+  onAdicionar,
+  onRemover
+}: ProdutoCardProps) {
   return (
-    <main className="min-h-screen bg-gray-100 p-6">
-      <Link href="/produtos" className="text-pink-600 font-semibold">
-        ← Voltar aos produtos
+    <article className="flex flex-col bg-white rounded-xl shadow-md border p-4 gap-3">
+      <div className="relative w-full aspect-square">
+        <Image
+          src={imagemUrl(image)}
+          alt={title}
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+          className="object-contain"
+        />
+      </div>
+
+      <span className="text-xs uppercase tracking-wide text-gray-500">
+        {category}
+      </span>
+
+      <h3 className="font-bold leading-tight">{title}</h3>
+
+      <p className="mt-auto text-lg font-semibold">{price} €</p>
+
+      <Link
+        href={`/produtos/${id}`}
+        className="text-center rounded-lg bg-pink-600 px-3 py-2 text-white font-semibold hover:bg-pink-700"
+      >
+        +info
       </Link>
 
-      <ProdutoDetalhe produto={produto} />
-    </main>
+      {onAdicionar && (
+        <button
+          type="button"
+          onClick={onAdicionar}
+          className="rounded-lg bg-green-600 px-3 py-2 text-white font-semibold hover:bg-green-700"
+        >
+          Adicionar ao carrinho
+        </button>
+      )}
+
+      {onRemover && (
+        <button
+          type="button"
+          onClick={onRemover}
+          className="rounded-lg bg-red-600 px-3 py-2 text-white font-semibold hover:bg-red-700"
+        >
+          Remover do carrinho
+        </button>
+      )}
+    </article>
   )
 }
