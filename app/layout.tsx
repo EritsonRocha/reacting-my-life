@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className='flex flex-col justify-start gap-4 p-20 items-center min-h-screen'>
         
         <header className="flex flex-col items-center">
-          <h1>React & Next.js</h1>
+          <h1>Projeto DeisiShop</h1>
         </header>
         
         <main className="bg-pink-300 p-5 rounded-2xl max-w-2xl min-h-[70vh]">
