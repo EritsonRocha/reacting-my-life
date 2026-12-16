@@ -7,6 +7,9 @@ import { imagemUrl } from '@/lib/api'
 type ProdutoCardProps = Product & {
   onAdicionar?: () => void
   onRemover?: () => void
+  onAdicionarWishlist?: () => void
+  onRemoverWishlist?: () => void
+
 }
 
 export default function ProdutoCard({
@@ -16,7 +19,9 @@ export default function ProdutoCard({
   category,
   image,
   onAdicionar,
-  onRemover
+  onRemover,
+  onAdicionarWishlist,
+  onRemoverWishlist
 }: ProdutoCardProps) {
   return (
     <article className="flex flex-col bg-white rounded-xl shadow-md border p-4 gap-3">

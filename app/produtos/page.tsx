@@ -9,6 +9,7 @@ import ProdutoCard from '@/components/ProdutoCard/ProdutoCard'
 type Ordem = 'nome-asc' | 'nome-desc' | 'preco-asc' | 'preco-desc'
 
 export default function ProdutosPage() {
+  // ===== Dados e estado =====
   const { data: products, error, isLoading } = useSWR<Product[], Error>(productsUrl, fetcher)
 
   const [search, setSearch] = useState('')
@@ -24,6 +25,7 @@ export default function ProdutosPage() {
   const [resposta, setResposta] = useState<BuyResponse | null>(null)
   const [aComprar, setAComprar] = useState(false)
 
+  // ===== Efeitos =====
   // Carregar o carrinho guardado
   useEffect(() => {
     const guardado = localStorage.getItem('cart')
@@ -44,6 +46,31 @@ export default function ProdutosPage() {
     }
   }, [cart, carregado])
 
+  // Sempre que a pesquisa, a ordem ou os produtos mudam, recalcula a lista a mostrar
+  useEffect(() => {
+    const termo = search.toLowerCase()
+
+    const resultado = (products ?? []).filter((p) =>
+      p.title.toLowerCase().includes(termo)
+    )
+
+    resultado.sort((a, b) => {
+      switch (ordem) {
+        case 'nome-asc':
+          return a.title.localeCompare(b.title)
+        case 'nome-desc':
+          return b.title.localeCompare(a.title)
+        case 'preco-asc':
+          return Number(a.price) - Number(b.price)
+        default:
+          return Number(b.price) - Number(a.price)
+      }
+    })
+
+    setFilteredData(resultado)
+  }, [search, ordem, products])
+
+  // ===== Carrinho =====
   function adicionar(product: Product) {
     setCart((atual) => [...atual, product])
   }
@@ -54,6 +81,7 @@ export default function ProdutosPage() {
 
   const total = cart.reduce((soma, p) => soma + Number(p.price), 0)
 
+  // ===== Compra =====
   async function comprar() {
     setAComprar(true)
     setResposta(null)
@@ -82,30 +110,7 @@ export default function ProdutosPage() {
     }
   }
 
-  // Sempre que a pesquisa, a ordem ou os produtos mudam, recalcula a lista a mostrar
-  useEffect(() => {
-    const termo = search.toLowerCase()
-
-    const resultado = (products ?? []).filter((p) =>
-      p.title.toLowerCase().includes(termo)
-    )
-
-    resultado.sort((a, b) => {
-      switch (ordem) {
-        case 'nome-asc':
-          return a.title.localeCompare(b.title)
-        case 'nome-desc':
-          return b.title.localeCompare(a.title)
-        case 'preco-asc':
-          return Number(a.price) - Number(b.price)
-        default:
-          return Number(b.price) - Number(a.price)
-      }
-    })
-
-    setFilteredData(resultado)
-  }, [search, ordem, products])
-
+  // ===== Apresentação =====
   if (isLoading) {
     return (
       <div className="flex items-center justify-center gap-3 p-8" role="status">
